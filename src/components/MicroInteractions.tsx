@@ -18,7 +18,7 @@ export function MicroInteractions() {
       
       const target = e.target as HTMLElement;
       setIsHovering(
-        !!target.closest('button, a, .group')
+        !!target.closest('button, a, input, select, textarea, [role="button"]')
       );
     };
 
@@ -40,10 +40,8 @@ export function MicroInteractions() {
         animate={{
           x: mousePos.x - 12,
           y: mousePos.y - 12,
-          scale: isHovering ? 2.5 : 1,
-          backgroundColor: isHovering ? 'rgba(59, 130, 246, 0.1)' : 'transparent',
-          borderColor: isHovering ? 'rgba(59, 130, 246, 0.8)' : 'rgba(59, 130, 246, 0.3)',
-          backdropFilter: isHovering ? 'blur(4px)' : 'blur(0px)',
+          scale: isHovering ? 1.2 : 1,
+          borderColor: isHovering ? 'rgba(59, 130, 246, 0.9)' : 'rgba(59, 130, 246, 0.4)',
         }}
         transition={{
           type: 'spring',
@@ -69,3 +67,4 @@ export function MicroInteractions() {
     </>
   );
 }
+
